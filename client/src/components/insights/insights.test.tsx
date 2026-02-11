@@ -4,16 +4,24 @@ import { Insights } from "./insights.tsx";
 
 const TEST_INSIGHTS = [
   {
-    brandId: 1,
-    date: new Date(),
+    id: 1,
+    brand: 1,
+    createdAt: "2024-01-01T00:00:00.000Z",
     text: "Test insight",
   },
-  { brandId: 2, date: new Date(), text: "Another test insight" },
+  {
+    id: 2,
+    brand: 2,
+    createdAt: "2024-01-02T00:00:00.000Z",
+    text: "Another test insight",
+  },
 ];
 
 describe("insights", () => {
   it("renders", () => {
-    const { getByText } = render(<Insights insights={TEST_INSIGHTS} />);
+    const { getByText } = render(
+      <Insights insights={TEST_INSIGHTS} onDeleteInsight={() => undefined} />,
+    );
     expect(getByText(TEST_INSIGHTS[0].text)).toBeTruthy();
   });
 });
